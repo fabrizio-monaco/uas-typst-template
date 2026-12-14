@@ -9,6 +9,7 @@
 //    arbeit/literatur.bib   deine Quellen
 //    arbeit/anhang.typ      Anhang (optional)
 //    arbeit/kurzfassung.typ Kurzfassung/Abstract (optional)
+//    arbeit/titelblatt.typ  eigenes Titelblatt (optional)
 //    arbeit/bilder/         deine Abbildungen
 // ============================================================================
 
@@ -16,6 +17,7 @@
 
 #show: vorlage.with(
   angaben: toml("arbeit/angaben.toml"),
+  titelblatt: include "arbeit/titelblatt.typ",
   kurzfassung: include "arbeit/kurzfassung.typ",
   anhang: include "arbeit/anhang.typ",
   literatur: bibliography("arbeit/literatur.bib"),

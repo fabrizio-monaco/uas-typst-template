@@ -17,6 +17,7 @@ arbeit/                 alles, was zur eigenen Arbeit gehört      (Studierende)
   text.typ              Fließtext
   literatur.bib         Quellen
   anhang.typ, kurzfassung.typ   optional, leer = entfällt
+  titelblatt.typ        optional, ersetzt das Standard-Titelblatt
   bilder/
 ```
 
@@ -29,7 +30,7 @@ Konflikten.
 - Ändere nur Dateien in `arbeit/`.
 - Erfinde niemals Quellen, DOIs, Seitenzahlen oder Zitate. Wo Angaben
   fehlen, setze `#todo[...]`.
-- APA ist Pflicht. Zitiere mit `@key`, `@key[S. 45]` oder
+- Der Zitierstil steht in `angaben.toml` (`zitierstil`, Standard APA). Zitiere mit `@key`, `@key[S. 45]` oder
   `#cite(<key>, form: "prose")`. Schreib das Literaturverzeichnis nie von
   Hand.
 - Weichen die Formvorgaben ab, überschreibe die Werte in

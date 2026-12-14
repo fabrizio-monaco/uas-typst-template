@@ -27,6 +27,11 @@ ort = "Frankfurt am Main"
 # Sprache der Arbeit: "de" (Deutsch) oder "en" (Englisch)
 sprache = "de"
 
+# Zitierstil: "apa", "harvard", "ieee", "chicago", "chicago-fussnoten",
+# "mla", "din-iso-690", "din-iso-690-numerisch"
+# oder eine eigene CSL-Datei vom Prüfer, z. B. "arbeit/meinstil.csl"
+zitierstil = "apa"
+
 
 [hochschule]
 fachbereich = "Fachbereich 0: Name des Fachbereichs"
@@ -92,4 +97,5 @@ zusatz   = ""
 #
 #  [layout]
 #  schriftart = "Times New Roman"
+#  einzug     = 0.5      # Einzug der ersten Zeile in cm
 # ----------------------------------------------------------------------------

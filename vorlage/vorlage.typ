@@ -17,7 +17,7 @@
 //  Funktioniert mit Typst 0.14 und 0.15 (Windows, macOS, Linux, typst.app).
 // =============================================================================
 
-#let vorlagen-version = "1.0.0"
+#let vorlagen-version = "1.1.0"
 
 // -----------------------------------------------------------------------------
 //  Sprachabhängige Beschriftungen
@@ -325,6 +325,7 @@
   sprache: "de",
   // --- Vorspann / Nachspann -----------------------------------------------
   abstract: none,
+  titelblatt: none, // eigenes Titelblatt (Inhalt); none/leer = Standard
   inhaltsverzeichnis: true,
   inhaltsverzeichnis-tiefe: 3,
   abbildungsverzeichnis: true, // nur, wenn Abbildungen vorhanden
@@ -351,7 +352,7 @@
   titel-groesse: 20pt,
   zeilenabstand: 1.5, // wie in Word: 1 = einzeilig, 1.5 = anderthalbzeilig
   fussnoten-zeilenabstand: 1.0,
-  absatzabstand: auto, // auto = eine (halbe) Leerzeile zusätzlich
+  absatzabstand: auto, // zusätzlicher Abstand zwischen Absätzen; auto = 6pt
   blocksatz: true,
   einzug: 0pt, // Erstzeileneinzug
   kapitel-neue-seite: false, // Hauptkapitel jeweils auf neuer Seite
@@ -365,7 +366,8 @@
   // (top-edge/bottom-edge), "einzeilig" entspricht ca. 1.2em Grundlinienabstand.
   let leading-fuer(faktor) = faktor * 1.2em - 1em
   let leading = leading-fuer(zeilenabstand)
-  let absatzabstand = if absatzabstand == auto { leading + 0.6em } else { absatzabstand }
+  // Absatzabstand = Zeilenabstand + zusätzlicher Abstand (wie "Abstand nach" in Word)
+  let absatzabstand = leading + if absatzabstand == auto { 6pt } else { absatzabstand }
 
   // ---------------------------------------------------------------------------
   //  Dokument-Metadaten (PDF)
@@ -469,7 +471,7 @@
   // ===========================================================================
   //  1. Titelblatt – ohne Seitenzahl
   // ===========================================================================
-  _titelblatt(
+  if not _ist-leer(titelblatt) { titelblatt } else { _titelblatt(
     l,
     logo,
     hochschule,
@@ -486,7 +488,7 @@
     semester,
     datum,
     titel-groesse,
-  )
+  ) }
 
   // ===========================================================================
   //  2. Vorspann – römische Seitenzahlen
@@ -582,7 +584,7 @@
 
 // Erlaubte Einträge je Abschnitt – Tippfehler werden so sofort erkannt.
 #let _schema = (
-  "": ("art", "titel", "untertitel", "modul", "semester", "abgabedatum", "ort", "sprache",
+  "": ("art", "titel", "untertitel", "modul", "semester", "abgabedatum", "ort", "sprache", "zitierstil",
     "hochschule", "pruefung", "autoren", "abkuerzungen", "erklaerung", "optionen", "layout"),
   hochschule: ("name", "fachbereich", "studiengang", "logo", "logo-datei", "logo-breite"),
   pruefung: ("pruefer", "betreuer", "zweitpruefer"),
@@ -590,7 +592,7 @@
   erklaerung: ("anzeigen", "datum", "zusatz", "text"),
   optionen: ("kapitel-neue-seite", "nachspann-roemisch", "inhaltsverzeichnis-tiefe", "seitenzahl"),
   layout: ("schriftart", "schriftgroesse", "fussnoten-groesse", "titel-groesse", "zeilenabstand",
-    "blocksatz", "rand-links", "rand-rechts", "rand-oben", "rand-unten"),
+    "blocksatz", "absatzabstand", "einzug", "rand-links", "rand-rechts", "rand-oben", "rand-unten"),
 )
 
 #let _fehler(text, datei: _datei) = panic("\n\n>>> Problem in " + datei + ": " + text + "\n")
@@ -651,6 +653,18 @@
   v
 }
 
+// Zitierstile mit einfachen Namen → in Typst eingebaute CSL-Stile.
+#let _zitierstile = (
+  apa: "apa",
+  harvard: "harvard-cite-them-right",
+  ieee: "ieee",
+  chicago: "chicago-author-date",
+  chicago-fussnoten: "chicago-notes",
+  mla: "mla",
+  din-iso-690: "iso-690-author-date",
+  din-iso-690-numerisch: "iso-690-numeric",
+)
+
 // Prüft eine TOML-Datei auf unbekannte Einträge (alle Abschnitte).
 #let _pruefe-datei(d, datei) = {
   _pruefe-abschnitt(d, "", datei: datei)
@@ -675,11 +689,13 @@
 }
 
 /// Erzeugt die Arbeit. Aufruf siehe main.typ.
+///   titelblatt: eigenes Titelblatt (arbeit/titelblatt.typ), leer = Standard
 ///   standard: Standardwerte der Vorlage (vorlage/standard.toml)
 ///   angaben:  Angaben zur Arbeit (arbeit/angaben.toml), überschreiben standard
 #let vorlage(
   standard: toml("standard.toml"),
   angaben: (:),
+  titelblatt: none,
   kurzfassung: none,
   anhang: none,
   literatur: none,
@@ -757,6 +773,17 @@
   }
   let zusatz = t(erklaerung, "zusatz")
 
+  // Zitierstil: Name aus _zitierstile oder eigene .csl-Datei (Pfad ab Projektordner)
+  let stil = t(a, "zitierstil")
+  stil = if stil == none { "apa" } else if stil.ends-with(".csl") { "/" + stil.trim("/", at: start) } else if (
+    stil in _zitierstile
+  ) { _zitierstile.at(stil) } else {
+    _fehler(
+      "Den Zitierstil \"" + stil + "\" kenne ich nicht. Möglich sind: " + _zitierstile.keys().join(", ")
+        + " – oder eine eigene .csl-Datei, z. B. zitierstil = \"arbeit/meinstil.csl\".",
+    )
+  }
+
   // Eigener Erklärungstext: Leerzeilen trennen Absätze
   let erklaerung-text = t(erklaerung, "text")
   erklaerung-text = if erklaerung-text == none { auto } else {
@@ -782,6 +809,8 @@
     datum-erklaerung: if t(erklaerung, "datum") == none { auto } else { t(erklaerung, "datum") },
     sprache: sprache,
     abstract: kurzfassung,
+    titelblatt: titelblatt,
+    zitierstil: stil,
     inhaltsverzeichnis-tiefe: _zahl(optionen, "inhaltsverzeichnis-tiefe", 3),
     abkuerzungen: abk,
     literatur: literatur,
@@ -798,6 +827,8 @@
     titel-groesse: _zahl(layout, "titel-groesse", 20) * 1pt,
     zeilenabstand: _zahl(layout, "zeilenabstand", 1.5),
     blocksatz: _wahrheitswert(layout, "blocksatz", true),
+    absatzabstand: _zahl(layout, "absatzabstand", 6) * 1pt,
+    einzug: _zahl(layout, "einzug", 0) * 1cm,
     raender: (
       left: _zahl(layout, "rand-links", 3) * 1cm,
       right: _zahl(layout, "rand-rechts", 2) * 1cm,

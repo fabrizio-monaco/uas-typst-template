@@ -58,6 +58,7 @@ und kann später aktualisiert werden, ohne dass dein Text verloren geht.
 | `arbeit/literatur.bib` | deine Quellen |
 | `arbeit/anhang.typ` | Anhang (leer lassen = kein Anhang) |
 | `arbeit/kurzfassung.typ` | Abstract (leer lassen = keins) |
+| `arbeit/titelblatt.typ` | eigenes Titelblatt (leer lassen = Standard) |
 | `arbeit/bilder/` | deine Abbildungen |
 
 1. **`angaben.toml` ausfüllen.** Bei Gruppenarbeiten bekommt jede Person
@@ -149,12 +150,22 @@ Siehe @abb-diagramm und @tab-beispiel.
 - **„key not found“:** Das Kürzel nach `@` gibt es in `literatur.bib`
   nicht. Prüfe die Schreibweise.
 
-## 7. Anpassen und aktualisieren
+## 7. An dein Modul anpassen
 
-- **Andere Formvorgaben** (Schrift, Ränder, Seitenzahlen …): Die
-  Standardwerte stehen in `vorlage/standard.toml`. Abweichungen für deine
-  Arbeit trägst du in `arbeit/angaben.toml` ein, wie unten in der Datei
-  beschrieben.
+- **Zitierstil:** In `angaben.toml` bei `zitierstil` eintragen: `"apa"`
+  (Standard), `"harvard"`, `"ieee"`, `"chicago"`, `"chicago-fussnoten"`,
+  `"mla"`, `"din-iso-690"` oder `"din-iso-690-numerisch"`. Hast du vom
+  Prüfer eine `.csl`-Datei bekommen, lege sie in `arbeit/` und trage z. B.
+  `zitierstil = "arbeit/meinstil.csl"` ein.
+- **Andere Formvorgaben** (Schrift, Ränder, Zeilenabstand, Absatzabstand,
+  Einzug, Seitenzahlen …): Die Standardwerte stehen in
+  `vorlage/standard.toml`. Abweichungen für deine Arbeit trägst du in
+  `arbeit/angaben.toml` ein, wie unten in der Datei beschrieben.
+- **Anderes Titelblatt:** In `arbeit/titelblatt.typ` steht ein Beispiel.
+  Entferne die `//` und passe es an.
+
+## 8. Weitergeben und aktualisieren
+
 - **Andere Hochschule oder anderer Fachbereich:** Name, Logo und
   Erklärungstext änderst du in `vorlage/standard.toml`.
 - **Vorlage aktualisieren:** Die neue Version herunterladen und deinen

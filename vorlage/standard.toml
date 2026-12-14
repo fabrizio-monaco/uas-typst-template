@@ -16,6 +16,11 @@ art     = "Hausarbeit"
 ort     = "Frankfurt am Main"
 sprache = "de"
 
+# Zitierstil: "apa", "harvard", "ieee", "chicago", "chicago-fussnoten",
+# "mla", "din-iso-690", "din-iso-690-numerisch"
+# oder eine eigene CSL-Datei, z. B. "arbeit/meinstil.csl"
+zitierstil = "apa"
+
 [hochschule]
 name        = "Frankfurt University of Applied Sciences"
 logo        = true
@@ -47,6 +52,8 @@ fussnoten-groesse = 10
 titel-groesse     = 20
 zeilenabstand     = 1.5
 blocksatz         = true
+absatzabstand     = 6       # zusätzlicher Abstand zwischen Absätzen in pt
+einzug            = 0       # Einzug der ersten Zeile eines Absatzes in cm
 rand-links        = 3
 rand-rechts       = 2
 rand-oben         = 3
