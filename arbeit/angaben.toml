@@ -1,0 +1,121 @@
+# ============================================================================
+#  ANGABEN ZU DEINER ARBEIT
+#
+#  Hier trägst du alles ein, was auf dem Titelblatt und in der
+#  Eigenständigkeitserklärung stehen soll.
+#
+#  So funktioniert diese Datei:
+#   • Text steht immer in "Anführungszeichen".
+#   • Zahlen und true/false (ja/nein) stehen OHNE Anführungszeichen.
+#   • Zeilen, die mit # beginnen, sind Kommentare – sie werden ignoriert.
+#   • Brauchst du einen Eintrag nicht, lass ihn leer: ""
+#   • Die Namen links vom = bitte nicht ändern.
+# ============================================================================
+
+# Art der Arbeit, z. B. "Hausarbeit", "Seminararbeit", "Projektarbeit",
+# "Bachelorarbeit" oder "Masterarbeit"
+art = "Hausarbeit"
+
+titel      = "Titel der Hausarbeit"
+untertitel = "Optionaler Untertitel"
+modul      = "Name des Moduls"
+semester   = "Wintersemester 2026/27"
+
+# Abgabedatum, so wie es auf dem Titelblatt stehen soll
+abgabedatum = "TT.MM.JJJJ"
+
+# Ort für die Unterschrift in der Eigenständigkeitserklärung
+ort = "Frankfurt am Main"
+
+# Sprache der Arbeit: "de" (Deutsch) oder "en" (Englisch)
+sprache = "de"
+
+# Dateiname der fertigen PDF ohne ".pdf". Vorgabe: Nachname.pdf
+dateiname = "Nachname"
+
+
+[hochschule]
+fachbereich = "Fachbereich 0: Name des Fachbereichs"
+studiengang = "Studiengang Name des Studiengangs"
+logo        = true          # false = kein Logo auf dem Titelblatt
+
+
+[pruefung]
+pruefer      = "Prof. Dr. Vorname Nachname"
+betreuer     = ""           # z. B. bei Abschlussarbeiten
+zweitpruefer = ""
+
+
+# ----------------------------------------------------------------------------
+#  AUTORINNEN UND AUTOREN
+#  Für jede Person einen eigenen Block [[autoren]] (zwei eckige Klammern!).
+#  Bei Gruppenarbeiten ALLE Mitglieder mit Matrikelnummer eintragen.
+#  "kapitel": Welche Kapitel hat diese Person geschrieben? Das erscheint in
+#  der Eigenständigkeitserklärung und ist bei Gruppenarbeiten Pflicht
+#  (bei Einzelarbeiten wird es nicht angezeigt).
+#  Einzelarbeit: einfach den zweiten Block löschen.
+# ----------------------------------------------------------------------------
+
+[[autoren]]
+name     = "Vorname Nachname"
+matrikel = "1234567"
+kapitel  = "1, 2.1, 4"
+email    = ""                # optional, erscheint auf dem Titelblatt
+
+[[autoren]]
+name     = "Vorname2 Nachname2"
+matrikel = "7654321"
+kapitel  = "2.2, 3"
+email    = ""
+
+
+# ----------------------------------------------------------------------------
+#  ABKÜRZUNGSVERZEICHNIS
+#  Je Zeile: Abkürzung = "Bedeutung". Die Reihenfolge ist egal, es wird
+#  automatisch alphabetisch sortiert. Keine Abkürzungen? Alle Zeilen löschen,
+#  dann entfällt das Verzeichnis.
+# ----------------------------------------------------------------------------
+[abkuerzungen]
+APA = "American Psychological Association"
+DOI = "Digital Object Identifier"
+KI  = "Künstliche Intelligenz"
+
+
+# ----------------------------------------------------------------------------
+#  EIGENSTÄNDIGKEITSERKLÄRUNG
+# ----------------------------------------------------------------------------
+[erklaerung]
+anzeigen = true
+datum    = ""     # leer = Abgabedatum von oben
+# Zusätzlicher Absatz, z. B. zur Nutzung von KI-Werkzeugen. Leer = keiner.
+zusatz   = ""
+
+
+# ============================================================================
+#  NUR BEI BEDARF: ABWEICHENDE EINSTELLUNGEN
+#
+#  Die Standardwerte (Schrift, Ränder, Seitenzahlen …) stehen in
+#  vorlage/standard.toml. Verlangt dein Prüfer etwas anderes, entferne
+#  das # vor der Abschnittszeile UND vor der Zeile, die du ändern willst.
+#  Beispiel für Times New Roman:
+#      [layout]
+#      schriftart = "Times New Roman"
+# ============================================================================
+
+# [optionen]
+# kapitel-neue-seite       = false    # true = jedes Hauptkapitel auf neuer Seite
+# nachspann-roemisch       = true     # Literaturverz./Anhang römisch nummerieren
+# inhaltsverzeichnis-tiefe = 3        # 3 = bis Unterkapitel 1.1.1
+# seitenzahl               = "mitte"  # "mitte", "rechts" oder "links"
+
+# [layout]
+# schriftart        = "Calibri"   # Alternativen: "Times New Roman", "Aptos"
+# schriftgroesse    = 12          # in pt
+# fussnoten-groesse = 10          # in pt
+# titel-groesse     = 20          # in pt, Titel auf dem Titelblatt
+# zeilenabstand     = 1.5         # 1 = einzeilig, 1.5 = anderthalbzeilig
+# blocksatz         = true
+# rand-links        = 3           # Seitenränder in cm
+# rand-rechts       = 2
+# rand-oben         = 3
+# rand-unten        = 3

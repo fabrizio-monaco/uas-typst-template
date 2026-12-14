@@ -1,0 +1,9 @@
+# Einheitliche Zeilenenden; Windows-Skripte brauchen CRLF
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.svg text
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary

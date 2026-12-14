@@ -1,0 +1,11 @@
+{
+  // PDF bei jedem Speichern automatisch neben main.typ erzeugen (main.pdf)
+  "tinymist.exportPdf": "onSave",
+  // Zusätzliche Schriften (nur nötig auf Mac/Linux, Windows hat Calibri) aus arbeit/schriften
+  "tinymist.fontPaths": ["${workspaceFolder}/arbeit/schriften"],
+  // Lange Zeilen umbrechen – angenehmer beim Schreiben von Fließtext
+  "[typst]": {
+    "editor.wordWrap": "on"
+  },
+  "files.autoSave": "afterDelay"
+}

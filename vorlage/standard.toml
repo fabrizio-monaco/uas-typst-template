@@ -1,0 +1,53 @@
+# ============================================================================
+#  STANDARDWERTE DER VORLAGE
+#
+#  Diese Datei legt fest, was gilt, wenn in arbeit/angaben.toml nichts
+#  anderes steht: Hochschule, Logo, Layout und Text der Erklärung.
+#
+#  Studierende ändern diese Datei NICHT. Jeder Eintrag lässt sich in
+#  arbeit/angaben.toml überschreiben, mit demselben Namen im selben Abschnitt.
+#
+#  Wer die Vorlage für eine andere Hochschule oder einen anderen Fachbereich
+#  anpasst, ändert die Werte hier. Erlaubt sind dieselben Einträge wie in
+#  arbeit/angaben.toml.
+# ============================================================================
+
+art     = "Hausarbeit"
+ort     = "Frankfurt am Main"
+sprache = "de"
+
+[hochschule]
+name        = "Frankfurt University of Applied Sciences"
+logo        = true
+logo-datei  = "frauas-logo.svg"   # Datei im Ordner vorlage/; "" = kein Logo
+logo-breite = 6                   # in cm
+
+[erklaerung]
+anzeigen = true
+# Eigener Text der Eigenständigkeitserklärung. Leer = Standardtext der
+# Vorlage (deutsch/englisch, Einzel- bzw. Gruppenarbeit automatisch).
+# Absätze werden durch eine Leerzeile getrennt. Beispiel:
+# text = """
+# Hiermit erkläre ich, ...
+#
+# Zweiter Absatz ...
+# """
+text = ""
+
+[optionen]
+kapitel-neue-seite       = false
+nachspann-roemisch       = true
+inhaltsverzeichnis-tiefe = 3
+seitenzahl               = "mitte"
+
+[layout]
+schriftart        = "Calibri"
+schriftgroesse    = 12
+fussnoten-groesse = 10
+titel-groesse     = 20
+zeilenabstand     = 1.5
+blocksatz         = true
+rand-links        = 3
+rand-rechts       = 2
+rand-oben         = 3
+rand-unten        = 3
