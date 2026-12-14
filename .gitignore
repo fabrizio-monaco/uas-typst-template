@@ -1,5 +1,1 @@
-# Erzeugte PDFs
 *.pdf
-# Schriftdateien nicht veröffentlichen (Lizenz!)
-arbeit/schriften/*
-!arbeit/schriften/LIESMICH.txt

@@ -17,7 +17,7 @@
 //  Funktioniert mit Typst 0.14 und 0.15 (Windows, macOS, Linux, typst.app).
 // =============================================================================
 
-#let vorlagen-version = "2.1.0"
+#let vorlagen-version = "1.0.0"
 
 // -----------------------------------------------------------------------------
 //  Sprachabhängige Beschriftungen
@@ -582,7 +582,7 @@
 
 // Erlaubte Einträge je Abschnitt – Tippfehler werden so sofort erkannt.
 #let _schema = (
-  "": ("art", "titel", "untertitel", "modul", "semester", "abgabedatum", "ort", "sprache", "dateiname",
+  "": ("art", "titel", "untertitel", "modul", "semester", "abgabedatum", "ort", "sprache",
     "hochschule", "pruefung", "autoren", "abkuerzungen", "erklaerung", "optionen", "layout"),
   hochschule: ("name", "fachbereich", "studiengang", "logo", "logo-datei", "logo-breite"),
   pruefung: ("pruefer", "betreuer", "zweitpruefer"),

@@ -1,8 +1,0 @@
-Ordner für Schriftarten (optional)
-
-Unter Windows brauchst du diesen Ordner NICHT, Calibri ist dort installiert.
-
-Fehlt auf deinem Computer die Schrift Calibri (z. B. auf einem Mac oder auf
-typst.app), lege die Schriftdateien (calibri.ttf, calibrib.ttf,
-calibrii.ttf, calibriz.ttf) in diesen Ordner. Unter Windows findest du sie
-in C:\Windows\Fonts.

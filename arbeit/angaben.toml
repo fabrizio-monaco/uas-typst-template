@@ -4,12 +4,9 @@
 #  Hier trägst du alles ein, was auf dem Titelblatt und in der
 #  Eigenständigkeitserklärung stehen soll.
 #
-#  So funktioniert diese Datei:
-#   • Text steht immer in "Anführungszeichen".
-#   • Zahlen und true/false (ja/nein) stehen OHNE Anführungszeichen.
-#   • Zeilen, die mit # beginnen, sind Kommentare – sie werden ignoriert.
-#   • Brauchst du einen Eintrag nicht, lass ihn leer: ""
-#   • Die Namen links vom = bitte nicht ändern.
+#  • Text steht in "Anführungszeichen", Zahlen und true/false ohne.
+#  • Zeilen mit # am Anfang sind Kommentare.
+#  • Eintrag nicht gebraucht? Leer lassen: ""
 # ============================================================================
 
 # Art der Arbeit, z. B. "Hausarbeit", "Seminararbeit", "Projektarbeit",
@@ -29,9 +26,6 @@ ort = "Frankfurt am Main"
 
 # Sprache der Arbeit: "de" (Deutsch) oder "en" (Englisch)
 sprache = "de"
-
-# Dateiname der fertigen PDF ohne ".pdf". Vorgabe: Nachname.pdf
-dateiname = "Nachname"
 
 
 [hochschule]
@@ -91,31 +85,11 @@ datum    = ""     # leer = Abgabedatum von oben
 zusatz   = ""
 
 
-# ============================================================================
-#  NUR BEI BEDARF: ABWEICHENDE EINSTELLUNGEN
+# ----------------------------------------------------------------------------
+#  ANDERE FORMVORGABEN? (Schrift, Ränder, Zeilenabstand …)
+#  Die Standardwerte stehen in vorlage/standard.toml. Kopiere die Zeile, die
+#  du ändern willst, samt Abschnitt hierher und passe sie an, z. B.:
 #
-#  Die Standardwerte (Schrift, Ränder, Seitenzahlen …) stehen in
-#  vorlage/standard.toml. Verlangt dein Prüfer etwas anderes, entferne
-#  das # vor der Abschnittszeile UND vor der Zeile, die du ändern willst.
-#  Beispiel für Times New Roman:
-#      [layout]
-#      schriftart = "Times New Roman"
-# ============================================================================
-
-# [optionen]
-# kapitel-neue-seite       = false    # true = jedes Hauptkapitel auf neuer Seite
-# nachspann-roemisch       = true     # Literaturverz./Anhang römisch nummerieren
-# inhaltsverzeichnis-tiefe = 3        # 3 = bis Unterkapitel 1.1.1
-# seitenzahl               = "mitte"  # "mitte", "rechts" oder "links"
-
-# [layout]
-# schriftart        = "Calibri"   # Alternativen: "Times New Roman", "Aptos"
-# schriftgroesse    = 12          # in pt
-# fussnoten-groesse = 10          # in pt
-# titel-groesse     = 20          # in pt, Titel auf dem Titelblatt
-# zeilenabstand     = 1.5         # 1 = einzeilig, 1.5 = anderthalbzeilig
-# blocksatz         = true
-# rand-links        = 3           # Seitenränder in cm
-# rand-rechts       = 2
-# rand-oben         = 3
-# rand-unten        = 3
+#  [layout]
+#  schriftart = "Times New Roman"
+# ----------------------------------------------------------------------------
